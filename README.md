@@ -123,8 +123,8 @@ The scanner can scan any port range supplied by the user.
 ### Project Structure
 
 tcp-scanner/  
-├── main.py  
-├── port_scanner.py  
+├── Scanner  
+├── pyproject.toml    
 ├── README.md  
 └── .gitignore  
 
