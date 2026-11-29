@@ -24,11 +24,12 @@ def main():
       ]
     if all(result is True for result in validations):
         start = time.perf_counter()
-        result = tcp_scanner_port( args.ip, args.start , args.end , args.count,args.time)
-        elapse = int(time.perf_counter()-start)*1000
-        print(f" Target: {args.ip} \n Range : {args.start}-{args.end} \n Time taken : {elapse:.2f}ms ")
+        result,closed,timeouted,error = tcp_scanner_port( args.ip, args.start , args.end , args.count,args.time)
+        end = time.perf_counter()
+        elapse = (end-start)*1000
+        print(f" Target: {args.ip} \n Range : {args.start}-{args.end} \n Time taken : {elapse:.2f}ms \n Closed Ports:{len(closed)} \n Timeout Ports:{len(timeouted)} \n Error Ports :{len(error)} \n Open Ports:{len(result)}")
         for i in range (len(result)):
-            print(result[i])
+            print(result[i]) 
 
     else:
         for result in validations:
