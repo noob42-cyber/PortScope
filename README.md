@@ -37,6 +37,10 @@ Move into the project directory:
 cd PortScope
 ```
 
+Move to the Scanner directory
+```
+cd Scanner
+```
 No additional dependencies are required.
 
 ## Usage
