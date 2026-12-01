@@ -40,6 +40,9 @@ def port_scan(ip_adress,port,timeout):
 
 def tcp_scanner_port(ip_address,starting_port,ending_port,workers,timeout):
     results = []
+    closed = []
+    timeouted = []
+    error = []
     with ThreadPoolExecutor(max_workers = workers) as executor:
             futures = [
                executor.submit(port_scan,ip_address,port,timeout)
@@ -48,6 +51,12 @@ def tcp_scanner_port(ip_address,starting_port,ending_port,workers,timeout):
             for future in as_completed(futures):
                 ports = future.result() 
                 if ports['status'] == "open":
-                    results.append(ports)        
+                    results.append(ports)
+                elif ports['status'] == "closed":
+                    closed.append(ports) 
+                elif ports['status'] == "timeout":
+                    timeouted.append(ports)
+                else:
+                    error.append(ports)         
     logging.info("Scanning Completed")
-    return results
+    return results,closed,timeouted,error
