@@ -19,7 +19,7 @@ def port_validator(starting_port,ending_port):
 
 def time_validator(timeout):
     try:
-        if timeout <= 0.0:
+        if timeout < 0.0:
             return "Invalid Timeout"
         else:
             return True
