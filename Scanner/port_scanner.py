@@ -2,7 +2,7 @@ lazy import socket
 lazy import logging
 lazy from pathlib import Path
 lazy from concurrent.futures import ThreadPoolExecutor,as_completed 
-lazy from validator import service_validator
+lazy from validator import service_validator,scope_id_validator
 lazy import ipaddress
 
 log_file = Path(__file__).parent/"scan.log"
@@ -18,12 +18,17 @@ def port_scan(ip_adress,port,timeout):
         ip = ipaddress.ip_address(ip_adress)
         if ip.version == 4:
             address_family = socket.AF_INET
+            with socket.socket(address_family,socket.SOCK_STREAM) as s:  
+                    s.settimeout(timeout)
+                    s.connect((ip_adress,port))
         else:
             address_family = socket.AF_INET6
-                     
-        with socket.socket(address_family,socket.SOCK_STREAM) as s:
-            s.settimeout(timeout)
-            s.connect((ip_adress,port))
+            flowinfo = 0
+            scope_id = scope_id_validator(ip_adress)
+            with socket.socket(address_family,socket.SOCK_STREAM) as s:
+                        s.settimeout(timeout)
+                        s.connect((ip_adress,port,flowinfo,scope_id))       
+        
         logging.info(f"Port {port} is open")
         return {"port":port,"status":"open","service": service }
     except ConnectionRefusedError:
