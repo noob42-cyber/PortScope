@@ -19,7 +19,7 @@ def port_validator(starting_port,ending_port):
 
 def time_validator(timeout):
     try:
-        if timeout < 0.0:
+        if timeout <= 0.0:
             return "Invalid Timeout"
         else:
             return True
@@ -42,3 +42,22 @@ def service_validator(port):
     except OSError:
         return "Unknown"
 
+def scope_id_validator(ip_address):
+    ip = ipaddress.ip_address(ip_address)
+    if ip.version == 6:
+        scope_id = ip.scope_id
+        id = int(scope_id)
+        if scope_id == None:
+            return 0
+        elif id < 0:
+            raise ValueError
+        else:    
+            try:
+                return id
+            except ValueError:
+                try:
+                    return socket.if_nametoindex(scope_id)
+                except OSError:
+                    raise OSError
+    else:
+        pass
