@@ -15,7 +15,7 @@ authors = [
 keywords = ["network", "scanner", "ports", "socket", "tcp"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.15",
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Topic :: Security",
@@ -28,4 +28,4 @@ dev = [
 ]
 
 [tool.setuptools]
-py-modules = ["main", "port_scanner"]
+py-modules = ["main", "port_scanner","validator"]
