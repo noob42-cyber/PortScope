@@ -82,15 +82,15 @@ A successful TCP connection indicates that the target accepted the connection on
 
 If the connection is refused or times out, the port is not reported as open.
 
-### TCP Socket
+### TCP Socket  
 
 The scanner uses:
 ```python
-socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+socket.socket(adress_family, socket.SOCK_STREAM)
 ```
 Where:
 
-`AF_INET` specifies IPv4.
+`address_family` specifies IPv4 or IPV6 on the basis of address entered.
 
 `SOCK_STREAM` specifies a TCP socket.
 
@@ -127,7 +127,7 @@ The scanner can scan any port range supplied by the user.
 ### Project Structure
 
 tcp-scanner/  
-├── Scanner  
+├── Scanner 
 ├── pyproject.toml    
 ├── README.md  
 └── .gitignore  
