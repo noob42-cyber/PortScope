@@ -46,13 +46,11 @@ def scope_id_validator(ip_address):
     ip = ipaddress.ip_address(ip_address)
     if ip.version == 6:
         scope_id = ip.scope_id
-        id = int(scope_id)
         if scope_id == None:
             return 0
-        elif id < 0:
-            raise ValueError
         else:    
             try:
+                id = int(scope_id)
                 return id
             except ValueError:
                 try:
