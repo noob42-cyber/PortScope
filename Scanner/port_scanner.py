@@ -32,13 +32,13 @@ def port_scan(ip_adress,port,timeout):
         logging.info(f"Port {port} is open")
         return {"port":port,"status":"open","service": service }
     except ConnectionRefusedError:
-        logging.warning(f"Port{port}:Connection refused")
+        logging.warning(f"Port {port} : Connection refused")
         return {"port":port,"status":"closed","service": service}
     except TimeoutError:
         logging.debug(f"Port {port} : Connection time timeout")
         return {"port":port,"status":"timeout","service":service} 
     except OSError as e:
-            logging.error(f"Port{port}:OS Error - {e}")
+            logging.error(f"Port {port} : OS Error - {e}")
             return {"port":port,"status":"error","service":service}
 
 # ThreadPollExecutor for concurrent trail of connecting to ports
